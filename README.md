@@ -196,13 +196,16 @@ To use multiple service accounts, a second auth step is required to update the c
 ```yaml
 jobs:
   job_id:
+    runs-on: ubuntu-latest
     # Add "id-token" with the intended permissions.
     permissions:
       contents: 'read'
       id-token: 'write'
 
     steps:
-      - id: 'auth service account 1'
+      - uses: 'actions/checkout@v7'
+
+      - name: 'Authenticate as service account 1'
         uses: 'google-github-actions/auth@v2'
         with:
           workload_identity_provider: 'projects/123456789/locations/global/workloadIdentityPools/my-pool/providers/my-provider'
@@ -215,7 +218,7 @@ jobs:
         run: 'gcloud auth list --filter=status:ACTIVE --format="value(account)"'
         # service-account-1@my-project.iam.gserviceaccount.com
 
-      - id: 'auth service account 2'
+      - name: 'Authenticate as service account 2'
         uses: 'google-github-actions/auth@v2'
         with:
           credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
